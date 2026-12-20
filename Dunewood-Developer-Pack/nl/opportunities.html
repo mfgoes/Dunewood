@@ -22,8 +22,14 @@
   <header class="masthead">
     <div class="wrap nav">
       <a href="index.html" aria-label="Dunewood startpagina"><img class="logo" src="../assets/brand/logo-ivory.svg" alt="Dunewood" width="172" height="34"></a>
-      <nav aria-label="Hoofdnavigatie"><a href="index.html#focus">Focus</a><a href="index.html#approach">Aanpak</a><a href="opportunities.html" aria-current="page">Wat we zoeken</a><a href="index.html#work">Ervaring</a><a class="nav-contact" href="#contact">Contact</a></nav>
-      <div class="language-switch" role="group" aria-label="Taal"><a lang="en" hreflang="en" data-language-link href="../opportunities.html" aria-label="English">EN</a><span lang="nl" aria-current="true">NL</span></div>
+      <nav class="nav-panel" id="main-navigation" aria-label="Hoofdnavigatie">
+        <div class="nav-links"><a href="index.html#focus">Focus</a><a href="index.html#approach">Aanpak</a><a href="opportunities.html" aria-current="page">Wat we zoeken</a><a href="index.html#work">Ervaring</a></div>
+        <div class="language-switch" role="group" aria-label="Taal"><a lang="en" hreflang="en" data-language-link href="../opportunities.html" aria-label="English">EN</a><span lang="nl" aria-current="true">NL</span></div>
+      </nav>
+      <a class="nav-contact" href="#contact">Contact</a>
+      <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" aria-label="Menu" hidden>
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
     </div>
   </header>
   <main id="main">
@@ -97,6 +103,11 @@
       </div>
     </section>
   </main>
-  <footer class="footer"><div class="wrap"><a href="index.html"><img src="../assets/brand/logo-ivory.svg" alt="Dunewood" width="154" height="30"></a><a href="index.html">Startpagina ↗</a><p>Onafhankelijk initiatief · Nederland</p></div></footer>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-brand"><img src="../assets/brand/logo-ivory.svg" alt="Dunewood" width="154" height="30"><p>Gevestigd in Haarlem, Nederland</p></div>
+      <a href="index.html">Startpagina ↗</a>
+    </div>
+  </footer>
 </body>
 </html>

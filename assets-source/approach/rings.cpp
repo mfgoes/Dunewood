@@ -82,10 +82,12 @@ V shade(V o,float rx,float ry){
  V L=unit(light+V{rx,ry,0}*.24f);
  float shadow=trace(p+n*.0005f,L).t<99?.0f:1.f;
  float grit=noise(p.x*190+900,p.y*190+900)-.5f;
- V ivory={.96,.89,.76},gold={1,.78,.47},pine={.135,.24,.192};
+ V ivory={.95,.93,.85},sage={.6,.69,.59},pine={.15,.22,.165};
  if(h.id<0){
- float v=1-.46f*expf(-max(0.f,r-3.54f)*4)-.19f*(1-shadow)-.022f*p.x+.014f*p.y+.045f*grit;
- return ivory*(v*.94f);}
+ // Dark studio ground.
+ const V ground={.16,.22,.18};
+ float contact=expf(-max(0.f,r-3.54f)*4.5f);
+ return ground*(1-.37f*contact-.15f*(1-shadow));}
  Ring s=parts[h.id];float edge=s.r?min(s.R-r,r-s.r):s.R-r;
  if(n.z==0)edge=s.z-p.z;
  float bevel=gauss(edge/.015f);
@@ -100,7 +102,7 @@ V shade(V o,float rx,float ry){
  float band=.5f+.5f*cosf(4*phi+.8f+light.y*3);
  float shine=gauss((band-.92f)*10);
  V col=(s.mat==0?pine:ivory)*illum;
- if(s.mat==2)col=gold*((.41f+.43f*band+.31f*shine+.21f*sheen)*(.75f+.25f*shadow)*ao);
+ if(s.mat==2)col=sage*((.68f+.27f*band+.08f*shine+.12f*sheen)*(.75f+.25f*shadow)*ao);
  if(s.mat==0){
  col=col+ivory*(.14f*sheen+.042f*shine);
  if(n.z==0)col=col*(.83f+.17f*cosf(phi*240));
@@ -108,17 +110,17 @@ V shade(V o,float rx,float ry){
  return col+ivory*(bevel*(.1f+.24f*shadow)+grit*(s.mat==1?.11f:.035f));
 }
 int main(int argc,char** argv){
- int w=atoi(argv[1]),h=w*3/4,F=atoi(argv[2]),S=atoi(argv[5]);vector<unsigned char> data(w*h*3);
+ int w=atoi(argv[1]),h=w,F=atoi(argv[2]),S=atoi(argv[5]);vector<unsigned char> data(w*h*3);
  for(int f=atoi(argv[3]);f<atoi(argv[4]);f++){
  float t=6.2831853f*f/F;setup(t);
  V right=unit({dir.y,-dir.x,0}),up=V{right.y*dir.z,-right.x*dir.z,hypotf(dir.x,dir.y)};
  vector<thread> threads;
  for(int j=0;j<6;j++)threads.emplace_back([&,j]{
  for(int y=j;y<h;y+=6)for(int x=0;x<w;x++){
- V sum={};float scale=(8.62f+.38f*cosf(t))/w;
+ V sum={};float scale=(4.45f+.35f*cosf(t))/w;
  for(int k=0;k<S;k++){
  float u=(x-w*.5f+(k+.5f)/S)*scale,v=(h*.5f-y-fmodf((k+.5f)*.618034f,1.f))*scale;
- sum=sum+shade(origin+right*u+up*v,noise(x+k*83,y)*2-1,noise(y+k*7,x)*2-1);}
+ sum=sum+shade(origin+right*(u-1.17f)+up*(v-1.23f),noise(x+k*83,y)*2-1,noise(y+k*7,x)*2-1);}
  int i=(y*w+x)*3;
  for(float a:{sum.x,sum.y,sum.z})data[i++]=255*sat(a/S);
  }});

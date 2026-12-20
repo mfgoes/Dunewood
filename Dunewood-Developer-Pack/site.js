@@ -66,3 +66,37 @@ for (const link of document.querySelectorAll("[data-language-link]")) {
   updateLink();
   addEventListener("hashchange", updateLink);
 }
+
+// Keep the contact action visible on compact screens; disclose secondary navigation.
+const menuButton = document.querySelector(".menu-toggle");
+const menuPanel = document.querySelector(".nav-panel");
+if (header && menuButton && menuPanel) {
+  const compact = matchMedia("(max-width: 1000px)");
+  function setMenu(open, restoreFocus = false) {
+    header.classList.toggle("menu-open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    if (restoreFocus && compact.matches) menuButton.focus();
+  }
+  header.classList.add("menu-ready");
+  menuButton.hidden = false;
+  menuButton.addEventListener("click", () => {
+    const open = menuButton.getAttribute("aria-expanded") !== "true";
+    setMenu(open);
+    if (open) menuPanel.querySelector("a")?.focus();
+  });
+  header.addEventListener("click", event => {
+    if (event.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("click", event => {
+    if (!header.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && header.classList.contains("menu-open")) {
+      setMenu(false, true);
+    }
+  });
+  header.addEventListener("focusout", event => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
+  });
+  compact.addEventListener("change", () => setMenu(false));
+}
