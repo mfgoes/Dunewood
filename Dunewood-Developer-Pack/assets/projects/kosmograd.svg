@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="title">
+  <title id="title">Kosmograd — orbital insignia</title>
+  <rect width="240" height="240" rx="0" fill="#101217"/>
+  <!-- Chamfered, split docking frame -->
+  <path fill="#E8E4DA" d="M108 42H67L32 77V163L67 198H108V180H75L50 155V85L75 60H108Z M132 42H173L208 77V163L173 198H132V180H165L190 155V85L165 60H132Z"/>
+  <!-- Axial registration marks -->
+  <path fill="#E8E4DA" d="M112 17H128V48H112Z M112 192H128V223H112Z"/>
+  <!-- An ascending orbit, rendered as a single tapered machined shape -->
+  <path fill="#E8E4DA" d="M129 62C91 75 69 98 72 127C75 153 94 174 124 174C145 174 161 161 170 143H157C149 153 138 158 126 158C105 158 91 143 91 126C91 108 105 93 129 84Z"/>
+  <!-- Vermilion colony / celestial body -->
+  <path fill="#D44936" d="M116 101H132V110H141V126H132V135H116V126H107V110H116Z"/>
+</svg>
